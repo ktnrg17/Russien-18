@@ -1,74 +1,67 @@
 /* =====================================================
-   RUSSIEN'S 18TH BIRTHDAY INVITATION
-   MAIN JAVASCRIPT
+   RUSSIEN @ 18
+   SCRIPT.JS
 ===================================================== */
 
+document.addEventListener("DOMContentLoaded", function () {
 
-/* =====================================================
-   OPENING ENVELOPE
-===================================================== */
+    /* =================================================
+       OPENING ENVELOPE
+    ================================================= */
 
-const openingScreen =
-    document.getElementById("openingScreen");
+    const openingScreen =
+        document.getElementById("openingScreen");
 
-const mainInvitation =
-    document.getElementById("mainInvitation");
+    const mainInvitation =
+        document.getElementById("mainInvitation");
 
-const envelopeButton =
-    document.getElementById("envelopeButton");
+    const envelopeButton =
+        document.getElementById("envelopeButton");
 
-const backgroundMusic =
-    document.getElementById("backgroundMusic");
+    const backgroundMusic =
+        document.getElementById("backgroundMusic");
 
-let invitationOpened = false;
-
-
-/*
-   Open the invitation
-*/
-
-function openInvitation() {
-
-    // Prevent opening multiple times
-    if (invitationOpened) return;
-
-    invitationOpened = true;
-
-    // Add envelope opening animation
-    envelopeButton.classList.add("open");
+    let invitationOpened = false;
 
 
-    /*
-       Wait for envelope animation
-       before revealing the website.
-    */
+    function openInvitation() {
 
-    setTimeout(() => {
+        if (invitationOpened) return;
 
-        // Hide opening screen
-        openingScreen.classList.add("hidden");
+        invitationOpened = true;
 
-        // Show main invitation
-        mainInvitation.classList.add("visible");
-
-        // Allow scrolling
-        document.body.classList.remove("locked");
+        console.log("Envelope clicked!");
 
 
-        /*
-           Start music after user interaction.
+        /* Open envelope animation */
 
-           IMPORTANT:
-           Browsers allow audio playback more easily
-           because the guest clicked the envelope.
-        */
+        if (envelopeButton) {
+            envelopeButton.classList.add("open");
+        }
 
-        if (backgroundMusic) {
 
-            backgroundMusic.volume = 0.45;
+        /* Reveal website */
 
-            backgroundMusic.play()
-                .catch(error => {
+        setTimeout(function () {
+
+            if (openingScreen) {
+                openingScreen.classList.add("hidden");
+            }
+
+            if (mainInvitation) {
+                mainInvitation.classList.add("visible");
+            }
+
+            document.body.classList.remove("locked");
+
+
+            /* Start music */
+
+            if (backgroundMusic) {
+
+                backgroundMusic.volume = 0.45;
+
+                backgroundMusic.play().catch(function (error) {
 
                     console.log(
                         "Music could not autoplay:",
@@ -77,296 +70,718 @@ function openInvitation() {
 
                 });
 
-        }
+            }
 
 
-        // Activate elements currently visible
-        revealOnScroll();
+            revealOnScroll();
 
-    }, 1500);
-
-}
-
-
-/*
-   CLICK EVENT
-*/
-
-envelopeButton.addEventListener(
-    "click",
-    openInvitation
-);
-
-
-/*
-   KEYBOARD ACCESSIBILITY
-
-   Enter or Space can also open the envelope.
-*/
-
-envelopeButton.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (
-            event.key === "Enter" ||
-            event.key === " "
-        ) {
-
-            event.preventDefault();
-
-            openInvitation();
-
-        }
-
-    }
-);
-
-
-
-/* =====================================================
-   COUNTDOWN
-===================================================== */
-
-
-/*
-   September 26, 2026
-   4:00 PM
-*/
-
-const eventDate =
-    new Date(
-        "September 26, 2026 16:00:00"
-    ).getTime();
-
-
-function updateCountdown() {
-
-    const now =
-        new Date().getTime();
-
-    const difference =
-        eventDate - now;
-
-
-    /*
-       If the event has already happened
-    */
-
-    if (difference <= 0) {
-
-        document.getElementById("days").textContent =
-            "00";
-
-        document.getElementById("hours").textContent =
-            "00";
-
-        document.getElementById("minutes").textContent =
-            "00";
-
-        document.getElementById("seconds").textContent =
-            "00";
-
-        return;
+        }, 1500);
 
     }
 
 
-    const days =
-        Math.floor(
-            difference /
-            (1000 * 60 * 60 * 24)
+    /* Envelope CLICK */
+
+    if (envelopeButton) {
+
+        envelopeButton.addEventListener(
+            "click",
+            openInvitation
         );
 
 
-    const hours =
-        Math.floor(
-            (difference %
-                (1000 * 60 * 60 * 24)) /
-                (1000 * 60 * 60)
+        /* Envelope KEYBOARD */
+
+        envelopeButton.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                ) {
+
+                    event.preventDefault();
+
+                    openInvitation();
+
+                }
+
+            }
+        );
+
+    } else {
+
+        console.error(
+            "ERROR: envelopeButton was not found."
+        );
+
+    }
+
+
+
+    /* =================================================
+       COUNTDOWN
+    ================================================= */
+
+    const eventDate =
+        new Date(
+            "September 26, 2026 16:00:00"
+        ).getTime();
+
+
+    function updateCountdown() {
+
+        const now =
+            new Date().getTime();
+
+        const difference =
+            eventDate - now;
+
+
+        const daysElement =
+            document.getElementById("days");
+
+        const hoursElement =
+            document.getElementById("hours");
+
+        const minutesElement =
+            document.getElementById("minutes");
+
+        const secondsElement =
+            document.getElementById("seconds");
+
+
+        if (difference <= 0) {
+
+            if (daysElement)
+                daysElement.textContent = "00";
+
+            if (hoursElement)
+                hoursElement.textContent = "00";
+
+            if (minutesElement)
+                minutesElement.textContent = "00";
+
+            if (secondsElement)
+                secondsElement.textContent = "00";
+
+            return;
+
+        }
+
+
+        const days =
+            Math.floor(
+                difference /
+                (1000 * 60 * 60 * 24)
+            );
+
+
+        const hours =
+            Math.floor(
+                (difference %
+                    (1000 * 60 * 60 * 24)) /
+                    (1000 * 60 * 60)
+            );
+
+
+        const minutes =
+            Math.floor(
+                (difference %
+                    (1000 * 60 * 60)) /
+                    (1000 * 60)
+            );
+
+
+        const seconds =
+            Math.floor(
+                (difference %
+                    (1000 * 60)) /
+                    1000
+            );
+
+
+        if (daysElement)
+            daysElement.textContent =
+                String(days).padStart(2, "0");
+
+        if (hoursElement)
+            hoursElement.textContent =
+                String(hours).padStart(2, "0");
+
+        if (minutesElement)
+            minutesElement.textContent =
+                String(minutes).padStart(2, "0");
+
+        if (secondsElement)
+            secondsElement.textContent =
+                String(seconds).padStart(2, "0");
+
+    }
+
+
+    updateCountdown();
+
+    setInterval(
+        updateCountdown,
+        1000
+    );
+
+
+
+    /* =================================================
+       SCROLL REVEAL
+    ================================================= */
+
+    const revealItems =
+        document.querySelectorAll(".reveal");
+
+
+    function revealOnScroll() {
+
+        const windowHeight =
+            window.innerHeight;
+
+
+        revealItems.forEach(
+            function (element) {
+
+                const elementTop =
+                    element.getBoundingClientRect().top;
+
+
+                if (
+                    elementTop <
+                    windowHeight * 0.88
+                ) {
+
+                    element.classList.add("active");
+
+                }
+
+            }
+        );
+
+    }
+
+
+    window.addEventListener(
+        "scroll",
+        revealOnScroll,
+        {
+            passive: true
+        }
+    );
+
+
+
+    /* =================================================
+       HERO PARALLAX
+    ================================================= */
+
+    const heroBackground =
+        document.querySelector(
+            ".hero-background"
         );
 
 
-    const minutes =
-        Math.floor(
-            (difference %
-                (1000 * 60 * 60)) /
-                (1000 * 60)
+    window.addEventListener(
+        "scroll",
+        function () {
+
+            if (!heroBackground) return;
+
+
+            if (window.innerWidth > 700) {
+
+                const scrollY =
+                    window.scrollY;
+
+
+                heroBackground.style.transform =
+                    `scale(1.05) translateY(${scrollY * 0.12}px)`;
+
+            }
+
+        },
+        {
+            passive: true
+        }
+    );
+
+
+
+    /* =================================================
+       INITIAL PAGE STATE
+    ================================================= */
+
+    document.body.classList.add(
+        "locked"
+    );
+
+
+
+    /* =================================================
+       REDUCED MOTION
+    ================================================= */
+
+    const prefersReducedMotion =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+
+    if (prefersReducedMotion) {
+
+        revealItems.forEach(
+            function (element) {
+
+                element.classList.add(
+                    "active"
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =================================================
+       18 SPECIALS — GUEST LISTS
+    ================================================= */
+
+    const guestLists = {
+
+        gifts: [
+            "KAIRA",
+            "ANGELA",
+            "STEPHANIE",
+            "ZATHEENA",
+            "JOANNA",
+            "AILEEN",
+            "PRINCESS DURAN",
+            "CATHY NITOLLAMA",
+            "TITA JUVIE",
+            "RACHELLE ANNE",
+            "KAT",
+            "KEAN",
+            "SYRIA",
+            "AZTI",
+            "AIRA",
+            "EZRA/ASEC",
+            "CLEARY",
+            "SHAMAINE"
+        ],
+
+        candles: [
+            "MARY",
+            "BLAIRE",
+            "SYRIA",
+            "PRINCESS DURAN",
+            "HANNA",
+            "MAILA",
+            "KEAN",
+            "NATHALIE",
+            "JAM",
+            "AURIE",
+            "NICOLE",
+            "MAMA NI PRINCESS",
+            "ATE LALET",
+            "HERSHEY",
+            "JOANNA",
+            "TRIXIE",
+            "DJANA",
+            "MAMA BENG",
+            "ANGELA",
+            "TITA NENG",
+            "GLIEZEL",
+            "ERICA"
+        ],
+
+        roses: [
+            "ZU",
+            "CYRUS",
+            "MATTHEW",
+            "PRINCE",
+            "ALEX",
+            "RAYMOND",
+            "JM",
+            "TITO NOY",
+            "TITO BONGKOY",
+            "TITO SONNY",
+            "ANDREI",
+            "SAM",
+            "KYLE",
+            "NITOY",
+            "CHRISTIAN",
+            "CAPAO",
+            "JOLO",
+            "AJ",
+            "CHOLO"
+        ],
+
+        "blue-bills": [
+            "TITA TESS",
+            "TE BENG",
+            "NANAY",
+            "INAY",
+            "PHEA",
+            "XANDREI",
+            "CHEBE",
+            "CHAME",
+            "MAM MALOU",
+            "GERM",
+            "SUMALNAP",
+            "CHAI",
+            "TITO NOY",
+            "KUYA NOY",
+            "ATE LALET",
+            "NICA",
+            "KAGAWAD RODERICK",
+            "HENRY/PRINCESS"
+        ],
+
+        shots: [
+            "TITO NOY",
+            "KUYA NOY",
+            "VIENNA",
+            "ABI",
+            "JANINE",
+            "HAVEN",
+            "AZTI",
+            "JOANNA",
+            "DIAH",
+            "MARLEY",
+            "GAB",
+            "SAMANTHA",
+            "CATHY",
+            "MAILA",
+            "GLIEZEL",
+            "LUCY",
+            "PRINCESS NICOLE",
+            "ANGELA",
+            "STEPHANIE",
+            "ALTHEA",
+            "SYRIA",
+            "NICOLE"
+        ]
+
+    };
+
+
+    const guestSectionTitles = {
+
+        gifts: "18 Gifts",
+
+        candles: "18 Candles",
+
+        roses: "18 Roses",
+
+        "blue-bills": "18 Blue Bills",
+
+        shots: "18 Shots"
+
+    };
+
+
+
+    /* =================================================
+       OPEN GUEST POPUP
+    ================================================= */
+
+    function openGuestPopup(section) {
+
+        const popup =
+            document.getElementById(
+                "guestPopup"
+            );
+
+        const title =
+            document.getElementById(
+                "guestPopupTitle"
+            );
+
+        const list =
+            document.getElementById(
+                "guestList"
+            );
+
+
+        if (!popup || !title || !list) {
+
+            console.error(
+                "Guest popup HTML is missing."
+            );
+
+            return;
+
+        }
+
+
+        const guests =
+            guestLists[section];
+
+
+        if (!guests) {
+
+            console.error(
+                "Guest list not found:",
+                section
+            );
+
+            return;
+
+        }
+
+
+        title.textContent =
+            guestSectionTitles[section];
+
+
+        list.innerHTML = "";
+
+
+        guests.forEach(
+            function (guest) {
+
+                const item =
+                    document.createElement("li");
+
+                item.textContent =
+                    guest;
+
+                list.appendChild(item);
+
+            }
         );
 
 
-    const seconds =
-        Math.floor(
-            (difference %
-                (1000 * 60)) /
-                1000
+        popup.classList.add(
+            "active"
         );
 
 
-    /*
-       Update HTML
-    */
-
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
-
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
-
-}
+        popup.setAttribute(
+            "aria-hidden",
+            "false"
+        );
 
 
-/*
-   Run immediately
-*/
+        document.body.classList.add(
+            "popup-open"
+        );
 
-updateCountdown();
-
-
-/*
-   Update every second
-*/
-
-setInterval(
-    updateCountdown,
-    1000
-);
+    }
 
 
 
-/* =====================================================
-   SCROLL REVEAL
-===================================================== */
+    /* =================================================
+       CLOSE GUEST POPUP
+    ================================================= */
+
+    function closeGuestPopup() {
+
+        const popup =
+            document.getElementById(
+                "guestPopup"
+            );
 
 
-/*
-   IMPORTANT:
-   This has a different name from the function below.
-*/
-
-const revealItems =
-    document.querySelectorAll(".reveal");
+        if (!popup) return;
 
 
-function revealOnScroll() {
+        popup.classList.remove(
+            "active"
+        );
 
-    const windowHeight =
-        window.innerHeight;
+
+        popup.setAttribute(
+            "aria-hidden",
+            "true"
+        );
 
 
-    revealItems.forEach(
-        element => {
+        document.body.classList.remove(
+            "popup-open"
+        );
 
-            const elementTop =
-                element.getBoundingClientRect().top;
+    }
 
+
+
+    /* =================================================
+       18 SPECIALS CLICK EVENTS
+    ================================================= */
+
+    const cards =
+        document.querySelectorAll(
+            ".tradition-card[data-section]"
+        );
+
+
+    console.log(
+        "18 Specials cards found:",
+        cards.length
+    );
+
+
+    cards.forEach(
+        function (card) {
+
+            card.addEventListener(
+                "click",
+                function () {
+
+                    const section =
+                        card.getAttribute(
+                            "data-section"
+                        );
+
+
+                    if (!section) return;
+
+
+                    const popup =
+                        document.getElementById(
+                            "guestPopup"
+                        );
+
+                    const title =
+                        document.getElementById(
+                            "guestPopupTitle"
+                        );
+
+
+                    if (
+                        popup &&
+                        popup.classList.contains(
+                            "active"
+                        ) &&
+                        title &&
+                        title.textContent ===
+                            guestSectionTitles[section]
+                    ) {
+
+                        closeGuestPopup();
+
+                        return;
+
+                    }
+
+
+                    openGuestPopup(
+                        section
+                    );
+
+                }
+            );
+
+
+            card.addEventListener(
+                "keydown",
+                function (event) {
+
+                    if (
+                        event.key === "Enter" ||
+                        event.key === " "
+                    ) {
+
+                        event.preventDefault();
+
+                        card.click();
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+
+    /* =================================================
+       CLOSE BUTTON
+    ================================================= */
+
+    const closeButton =
+        document.getElementById(
+            "closeGuestPopup"
+        );
+
+
+    if (closeButton) {
+
+        closeButton.addEventListener(
+            "click",
+            closeGuestPopup
+        );
+
+    }
+
+
+
+    /* =================================================
+       CLICK OUTSIDE POPUP
+    ================================================= */
+
+    const popup =
+        document.getElementById(
+            "guestPopup"
+        );
+
+
+    if (popup) {
+
+        popup.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target.classList.contains(
+                        "guest-popup-overlay"
+                    )
+                ) {
+
+                    closeGuestPopup();
+
+                }
+
+            }
+        );
+
+    }
+
+
+
+    /* =================================================
+       ESCAPE KEY
+    ================================================= */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
 
             if (
-                elementTop <
-                windowHeight * 0.88
+                event.key === "Escape" &&
+                popup &&
+                popup.classList.contains(
+                    "active"
+                )
             ) {
 
-                element.classList.add("active");
+                closeGuestPopup();
 
             }
 
         }
     );
 
-}
 
+    /* Initial reveal */
 
-/*
-   Run when scrolling
-*/
+    revealOnScroll();
 
-window.addEventListener(
-    "scroll",
-    revealOnScroll,
-    {
-        passive: true
-    }
-);
-
-
-
-/* =====================================================
-   HERO PARALLAX
-===================================================== */
-
-const heroBackground =
-    document.querySelector(".hero-background");
-
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        if (!heroBackground) return;
-
-
-        /*
-           Only use parallax on larger screens.
-           This keeps mobile smooth.
-        */
-
-        if (window.innerWidth > 700) {
-
-            const scrollY =
-                window.scrollY;
-
-
-            heroBackground.style.transform =
-                `scale(1.05)
-                 translateY(${scrollY * 0.12}px)`;
-
-        }
-
-    },
-    {
-        passive: true
-    }
-);
-
-
-
-/* =====================================================
-   INITIAL PAGE STATE
-===================================================== */
-
-
-/*
-   Prevent scrolling while envelope is closed.
-*/
-
-document.body.classList.add("locked");
-
-
-
-/* =====================================================
-   REDUCED MOTION ACCESSIBILITY
-===================================================== */
-
-const prefersReducedMotion =
-    window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-
-if (prefersReducedMotion) {
-
-    revealItems.forEach(
-        element => {
-
-            element.classList.add("active");
-
-        }
-    );
-
-}
+});
