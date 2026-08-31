@@ -1,4 +1,10 @@
 /* =====================================================
+   RUSSIEN'S 18TH BIRTHDAY INVITATION
+   MAIN JAVASCRIPT
+===================================================== */
+
+
+/* =====================================================
    OPENING ENVELOPE
 ===================================================== */
 
@@ -14,34 +20,47 @@ const envelopeButton =
 const backgroundMusic =
     document.getElementById("backgroundMusic");
 
-
 let invitationOpened = false;
 
 
+/*
+   Open the invitation
+*/
+
 function openInvitation() {
 
+    // Prevent opening multiple times
     if (invitationOpened) return;
 
     invitationOpened = true;
 
+    // Add envelope opening animation
     envelopeButton.classList.add("open");
 
+
     /*
-        Wait for the envelope animation
-        before revealing the main website.
+       Wait for envelope animation
+       before revealing the website.
     */
 
     setTimeout(() => {
 
+        // Hide opening screen
         openingScreen.classList.add("hidden");
 
+        // Show main invitation
         mainInvitation.classList.add("visible");
 
+        // Allow scrolling
         document.body.classList.remove("locked");
 
+
         /*
-            Music begins only after the guest
-            interacts with the envelope.
+           Start music after user interaction.
+
+           IMPORTANT:
+           Browsers allow audio playback more easily
+           because the guest clicked the envelope.
         */
 
         if (backgroundMusic) {
@@ -49,16 +68,20 @@ function openInvitation() {
             backgroundMusic.volume = 0.45;
 
             backgroundMusic.play()
-                .catch(() => {
-                    /*
-                        Browser may still reject playback.
-                        The website continues normally.
-                    */
+                .catch(error => {
+
+                    console.log(
+                        "Music could not autoplay:",
+                        error
+                    );
+
                 });
 
         }
 
-        revealElements();
+
+        // Activate elements currently visible
+        revealOnScroll();
 
     }, 1500);
 
@@ -66,7 +89,7 @@ function openInvitation() {
 
 
 /*
-    Mouse / touch
+   CLICK EVENT
 */
 
 envelopeButton.addEventListener(
@@ -76,7 +99,9 @@ envelopeButton.addEventListener(
 
 
 /*
-    Keyboard accessibility
+   KEYBOARD ACCESSIBILITY
+
+   Enter or Space can also open the envelope.
 */
 
 envelopeButton.addEventListener(
@@ -98,9 +123,16 @@ envelopeButton.addEventListener(
 );
 
 
+
 /* =====================================================
    COUNTDOWN
 ===================================================== */
+
+
+/*
+   September 26, 2026
+   4:00 PM
+*/
 
 const eventDate =
     new Date(
@@ -116,6 +148,10 @@ function updateCountdown() {
     const difference =
         eventDate - now;
 
+
+    /*
+       If the event has already happened
+    */
 
     if (difference <= 0) {
 
@@ -167,29 +203,35 @@ function updateCountdown() {
         );
 
 
-    document.getElementById("days")
-        .textContent =
+    /*
+       Update HTML
+    */
+
+    document.getElementById("days").textContent =
         String(days).padStart(2, "0");
 
-
-    document.getElementById("hours")
-        .textContent =
+    document.getElementById("hours").textContent =
         String(hours).padStart(2, "0");
 
-
-    document.getElementById("minutes")
-        .textContent =
+    document.getElementById("minutes").textContent =
         String(minutes).padStart(2, "0");
 
-
-    document.getElementById("seconds")
-        .textContent =
+    document.getElementById("seconds").textContent =
         String(seconds).padStart(2, "0");
 
 }
 
 
+/*
+   Run immediately
+*/
+
 updateCountdown();
+
+
+/*
+   Update every second
+*/
 
 setInterval(
     updateCountdown,
@@ -197,51 +239,65 @@ setInterval(
 );
 
 
+
 /* =====================================================
    SCROLL REVEAL
 ===================================================== */
 
-const revealElements =
+
+/*
+   IMPORTANT:
+   This has a different name from the function below.
+*/
+
+const revealItems =
     document.querySelectorAll(".reveal");
 
 
-function revealElements() {
+function revealOnScroll() {
 
     const windowHeight =
         window.innerHeight;
 
 
-    revealElements.forEach(element => {
+    revealItems.forEach(
+        element => {
 
-        const elementTop =
-            element.getBoundingClientRect().top;
+            const elementTop =
+                element.getBoundingClientRect().top;
 
 
-        if (
-            elementTop <
-            windowHeight * 0.88
-        ) {
+            if (
+                elementTop <
+                windowHeight * 0.88
+            ) {
 
-            element.classList.add("active");
+                element.classList.add("active");
+
+            }
 
         }
-
-    });
+    );
 
 }
 
 
+/*
+   Run when scrolling
+*/
+
 window.addEventListener(
     "scroll",
-    revealElements,
+    revealOnScroll,
     {
         passive: true
     }
 );
 
 
+
 /* =====================================================
-   IMAGE PARALLAX
+   HERO PARALLAX
 ===================================================== */
 
 const heroBackground =
@@ -254,16 +310,17 @@ window.addEventListener(
 
         if (!heroBackground) return;
 
-        const scrollY =
-            window.scrollY;
 
         /*
-            Very subtle movement so it feels
-            cinematic without causing problems
-            on mobile.
+           Only use parallax on larger screens.
+           This keeps mobile smooth.
         */
 
         if (window.innerWidth > 700) {
+
+            const scrollY =
+                window.scrollY;
+
 
             heroBackground.style.transform =
                 `scale(1.05)
@@ -278,16 +335,23 @@ window.addEventListener(
 );
 
 
+
 /* =====================================================
-   INITIAL STATE
+   INITIAL PAGE STATE
 ===================================================== */
+
+
+/*
+   Prevent scrolling while envelope is closed.
+*/
 
 document.body.classList.add("locked");
 
 
-/*
-    Check reduced-motion preference.
-*/
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
 
 const prefersReducedMotion =
     window.matchMedia(
@@ -297,12 +361,12 @@ const prefersReducedMotion =
 
 if (prefersReducedMotion) {
 
-    document
-        .querySelectorAll(".reveal")
-        .forEach(element => {
+    revealItems.forEach(
+        element => {
 
             element.classList.add("active");
 
-        });
+        }
+    );
 
 }
